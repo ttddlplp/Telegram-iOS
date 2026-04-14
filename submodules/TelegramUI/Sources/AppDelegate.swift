@@ -1923,6 +1923,8 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     }
 
     func applicationDidEnterBackground(_ application: UIApplication) {
+        UpdateGateController.shared.resetBypass()
+
         let _ = (self.sharedContextPromise.get()
         |> take(1)
         |> deliverOnMainQueue).start(next: { sharedApplicationContext in
@@ -2028,8 +2030,10 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         }
         
         //cancelWindowPanGestures(view: self.mainWindow.hostView.containerView)
+
+        UpdateGateController.shared.presentIfNeeded()
     }
-    
+
     func applicationWillTerminate(_ application: UIApplication) {
         Logger.shared.log("App \(self.episodeId)", "terminating")
     }
